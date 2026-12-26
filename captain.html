@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="طيار: طلب جديد">
+<meta property="og:description" content="افتح الرابط لترى الطلب وتقبله. أول كابتن يقبل يأخذه.">
+<meta property="og:image" content="https://fawri-jo.github.io/tayyar/share.png">
+<meta name="theme-color" content="#c8f135">
+<meta name="apple-mobile-web-app-title" content="كباتن طيار">
+<title>كباتن طيار</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest-captain.json">
+<style>
+@font-face { font-family: Baloo; font-weight: 400 800; font-display: swap; src: url(font-la.woff2) format("woff2"); unicode-range: U+20-7E, U+A0-FF, U+2013-2026; }
+@font-face { font-family: Baloo; font-weight: 400 800; font-display: swap; src: url(font-ar.woff2) format("woff2"); unicode-range: U+60C-6FF, U+FB51-FEFA; }
+* { -webkit-box-sizing: border-box; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #eef1f6; color: #16233d; font-family: Baloo, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; font-size: 19px; line-height: 1.5; }
+.hide { display: none !important; }
+p, h1, h2 { margin: 0; }
+.top { background: #c8f135; padding: 14px; }
+.in, .wrap { max-width: 540px; margin: 0 auto; }
+.wrap { padding: 12px 12px 48px; }
+h1 { font-size: 28px; font-weight: 800; line-height: 1.3; }
+.top p { font-size: 17px; }
+.logo { display: inline-block; width: 104px; height: auto; vertical-align: middle; margin-left: 12px; }
+h2 { font-size: 22px; font-weight: 800; line-height: 1.4; margin: 18px 4px 8px; }
+.card { background: #fff; border-radius: 20px; padding: 16px; margin-bottom: 12px; }
+.mine { border: 3px solid #0f7a45; }
+.from { font-size: 24px; font-weight: 700; line-height: 1.35; word-wrap: break-word; }
+.what { white-space: pre-line; word-wrap: break-word; margin: 4px 0; }
+.mut { color: #46536b; font-size: 17px; }
+.fee { float: left; background: #f3fcd4; border-radius: 12px; padding: 2px 12px; margin-right: 8px; font-size: 19px; font-weight: 700; }
+button, .btn { display: block; width: 100%; min-height: 54px; font-family: inherit; font-size: 20px; font-weight: 700; line-height: 1.35; text-align: center; text-decoration: none; border: 2px solid #16233d; border-radius: 16px; padding: 10px 6px; margin: 8px 0 0; background: #fff; color: #16233d; cursor: pointer; -webkit-appearance: none; appearance: none; }
+button:focus, .btn:focus { outline: 3px solid #16233d; outline-offset: 2px; }
+button:focus:not(:focus-visible), .btn:focus:not(:focus-visible) { outline: none; }
+.go { background: #0f7a45; border-color: #0f7a45; color: #fff; font-size: 25px; min-height: 66px; }
+button:disabled { opacity: .55; }
+.row { margin: 0 -4px; }
+.row:after { content: ""; display: table; clear: both; }
+.row > span { float: right; width: 50%; padding: 0 4px; }
+.row.w3 > span { width: 33.33%; }
+.msg { border-radius: 14px; padding: 10px 14px; margin: 0 0 10px; font-size: 18px; }
+.okm { background: #dcf3e5; color: #0a4c2b; font-weight: 700; }
+.pick { border: 3px solid #16233d; }
+.err { background: #fde4df; color: #8c1d0c; font-weight: 700; }
+.warn { background: #fff0c4; color: #5a4100; }
+.link { border: 0; background: none; text-decoration: underline; font-weight: 400; font-size: 17px; min-height: 44px; }
+label { display: block; font-size: 22px; font-weight: 700; margin: 12px 0 6px; }
+input { display: block; width: 100%; font-family: inherit; font-size: 20px; color: #16233d; background: #f6f8fb; border: 2px solid #8c98ac; border-radius: 14px; padding: 11px 14px; margin: 0; -webkit-appearance: none; appearance: none; }
+input:focus { background: #fff; border-color: #16233d; outline: 3px solid #c8f135; }
+input[type=tel] { direction: ltr; text-align: right; }
+.tag { background: #fff0c4; color: #5a4100; border-radius: 12px; padding: 8px 12px; margin: 10px 0 0; }
+.center { text-align: center; padding: 26px 18px; }
+.center b { display: block; font-size: 26px; line-height: 1.35; margin-bottom: 6px; }
+.meter { height: 12px; background: #e3e8f0; border-radius: 6px; margin: 8px 0 4px; overflow: hidden; }
+.meter i { display: block; height: 12px; background: #0f7a45; border-radius: 6px; }
+.low { color: #8c1d0c; }
+.meter .full { background: #b3261e; }
+ol { margin: 8px 0 0; padding: 0 24px 0 0; }
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><h1 class="lg"><svg viewBox="-90 -700 2110 1000" class="logo" role="img" aria-label="طيار"><g transform="matrix(1 0 0.16 1 0 0)"><g transform="scale(1 -1)"><path fill="#16233d" d="M399 53Q391 -43 351.5 -111.5Q312 -180 250.0 -216.5Q188 -253 114 -253Q43 -253 0.0 -225.5Q-43 -198 -43 -131Q-43 -108 -33.5 -86.0Q-24 -64 -11 -51Q13 -65 37.0 -73.5Q61 -82 86 -82Q161 -82 200.0 -39.5Q239 3 241 88Q239 123 227.0 170.0Q215 217 199.5 267.5Q184 318 170 363Q184 378 208.5 391.5Q233 405 263 405Q303 405 328.5 382.0Q354 359 369 303Q379 268 385.5 228.5Q392 189 395.5 145.5Q399 102 399 53ZM668 607 666 252Q666 206 682.5 188.5Q699 171 730 171H746V0H702Q643 0 597.5 21.5Q552 43 526.5 88.5Q501 134 500 205L498 670Q510 672 532.5 675.0Q555 678 579 678Q622 678 645.0 660.0Q668 642 668 607ZM746 0V171Q756 155 761.0 134.0Q766 113 766 86Q766 59 761.0 37.0Q756 15 746 0ZM730 0V171H756Q788 171 815.0 184.5Q842 198 843 244L847 366Q862 371 878.0 374.5Q894 378 916 378Q945 378 968.0 363.0Q991 348 993 308L997 244Q1000 198 1026.5 184.5Q1053 171 1085 171H1107V0H1083Q1048 0 1012.0 10.5Q976 21 949.5 44.5Q923 68 915 107L925 108Q921 68 894.5 44.5Q868 21 832.0 10.5Q796 0 763 0ZM1107 0V171Q1117 155 1122.0 134.0Q1127 113 1127 86Q1127 59 1122.0 37.0Q1117 15 1107 0ZM1423 160Q1510 160 1550.0 178.0Q1590 196 1590 227Q1590 258 1567.0 277.0Q1544 296 1506 296Q1484 296 1459.5 288.5Q1435 281 1411.5 263.0Q1388 245 1367.0 216.0Q1346 187 1330 143L1148 134L1193 234L1288 290Q1322 372 1381.5 414.0Q1441 456 1525 456Q1583 456 1633.0 430.0Q1683 404 1714.0 353.0Q1745 302 1745 227Q1745 115 1662.0 57.5Q1579 0 1387 0Q1349 0 1312.5 0.0Q1276 0 1239.5 0.0Q1203 0 1166.0 0.0Q1129 0 1091 0V171H1232L1292 160Q1323 160 1356.0 160.0Q1389 160 1423 160ZM1179 89 1165 670Q1176 672 1197.5 675.0Q1219 678 1241 678Q1282 678 1305.0 660.0Q1328 642 1327 607L1321 117Z"/></g></g><rect x="1737.2" y="-360" width="250" height="60" rx="30" fill="#e0312b"/><rect x="1799.6" y="-220" width="150" height="60" rx="30" fill="#e0312b"/><circle cx="757" cy="150" r="91.0" fill="none" stroke="#16233d" stroke-width="74"/><circle cx="1083" cy="150" r="91.0" fill="none" stroke="#16233d" stroke-width="74"/></svg><span>الكباتن</span></h1><p id="sub" role="status">الطلب لأول كابتن يقبله</p></div></div>
+<div class="wrap">
+  <div id="msg" class="msg err hide" role="alert"></div>
+
+  <form id="join" class="card hide" novalidate>
+    <b class="from">سجّل مرة واحدة</b>
+    <p class="mut">عندما تقبل طلباً، يظهر اسمك ورقمك للزبون.</p>
+    <label for="name">اسمك</label>
+    <input id="name" type="text" maxlength="40" autocomplete="name">
+    <label for="phone">رقم هاتفك</label>
+    <input id="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="07XXXXXXXX">
+    <button type="submit" id="joinb" class="go">سجّلني</button>
+  </form>
+
+  <div id="hold" class="card center hide"><b id="holdt"></b><p id="holdp"></p></div>
+
+  <div id="main" class="hide">
+    <div id="good" class="msg okm hide" role="status"></div>
+    <div id="lock" class="msg err hide"></div>
+    <div id="focus"></div>
+    <div id="mine"></div>
+    <h2 id="opent"></h2>
+    <div id="open"></div>
+    <div class="card"><p id="bal" class="from"></p><div class="meter"><i id="bar"></i></div><p id="baln" class="mut"></p><div id="topup"></div></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function show(id, on) { var e = $(id); e.className = e.className.replace(/\s*\bhide\b/g, "") + (on ? "" : " hide"); }
+  function el(tag, cls, s) { var e = document.createElement(tag); if (cls) e.className = cls; if (s != null) e.appendChild(document.createTextNode(s)); return e; }
+  function text(e, s) { e.innerHTML = ""; e.appendChild(document.createTextNode(s)); }
+  function btn(cls, s, fn) { var b = el("button", cls, s); b.type = "button"; b.onclick = fn; return b; }
+  function err(s) { text($("msg"), s || ""); show("msg", !!s); if (s) window.scrollTo(0, 0); }
+  function read(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function digits(s) { return String(s || "").replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x660; }).replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x6F0; }).replace(/\D/g, ""); }
+  function jo(s) { var d = digits(s).replace(/^00/, "").replace(/^962/, "").replace(/^0/, ""); return /^7[789]\d{7}$/.test(d) ? "0" + d : ""; }
+  function unit(v) { return v === 1 ? "دينار" : v === 2 ? "ديناران" : v + (v >= 3 && v <= 10 && v % 1 === 0 ? " دنانير" : " دينار"); }
+  function jd(v) { return v === 1.5 ? "دينار ونصف" : unit(v); }
+  function bal(q) { if (q < 0) return "-" + bal(-q); if (!q) return "صفر"; return q < 100 ? q + (q >= 3 && q <= 10 ? " قروش" : " قرشاً") : unit(Math.round(q) / 100); }
+  function left(q) { var n = Math.max(0, Math.floor(q / data.me.per)); return n === 1 ? "طلب واحد" : n === 2 ? "طلبان" : n + (n >= 3 && n <= 10 ? " طلبات" : " طلباً"); }
+  function mins(m) { return m < 1 ? "وصل الآن" : m < 60 ? "منذ " + m + (m >= 3 && m <= 10 ? " دقائق" : " دقيقة") : "منذ " + Math.floor(m / 60) + ":" + (m % 60 < 10 ? "0" : "") + (m % 60) + " ساعة"; }
+
+  var token = read("ty_cap"), joined = read("ty_capok") === "1", data = null, raw = "", ver = 0, busy = 0, seen = null, sure = 0, ask = 0, flying = 0;
+  // فُتحت الصفحة من رابط طلب في الجروب
+  var focus = Number((/[?&]o=(\d+)/.exec(location.search) || [])[1]) || 0, had = false;
+
+  function newToken() {
+    var s = "", a, i, c = window.crypto || window.msCrypto;
+    a = new Uint8Array(20); c.getRandomValues(a);
+    for (i = 0; i < a.length; i++) s += (a[i] < 16 ? "0" : "") + a[i].toString(16);
+    return s;
+  }
+  function only(id) { var a = ["join", "hold", "main"]; for (var i = 0; i < a.length; i++) show(a[i], a[i] === id); }
+  function hold(t, p) { only("hold"); text($("holdt"), t); text($("holdp"), p); }
+
+  /* التسجيل */
+  $("join").onsubmit = function () {
+    var name = $("name").value.replace(/^\s+|\s+$/g, ""), phone = jo($("phone").value);
+    if (name.length < 2) { err("اكتب اسمك"); return false; }
+    if (!phone) { err("الرقم غير مكتمل. يجب أن يبدأ بـ 07 ويتكون من 10 أرقام"); return false; }
+    err(""); $("joinb").disabled = true; text($("joinb"), "جارٍ التسجيل...");
+    if (!token) { token = newToken(); write("ty_cap", token); }
+    api({ a: "cap_join", name: name, phone: phone, t: token }, function (r) {
+      $("joinb").disabled = false; text($("joinb"), "سجّلني");
+      if (!r || !r.ok) { err(r && r.error === "many" ? "محاولات كثيرة. انتظر عشر دقائق." : "لم يتم التسجيل. تأكد من الإنترنت وحاول مرة أخرى."); return; }
+      joined = true; write("ty_capok", "1"); refresh(true);
+    });
+    return false;
+  };
+
+  /* التحديث */
+  // تحديث واحد في كل مرة: مع بطء الشبكة لا يلغي الجديد ردّ القديم
+  function refresh(force) {
+    var t = new Date().getTime();
+    if (!joined || busy || (!force && flying && t - flying < 27000)) return;
+    flying = t;
+    var v = ++ver;
+    api({ a: "cap_list", t: token }, function (r) {
+      if (v !== ver) return;
+      flying = 0;
+      if (r && r.error === "who") { joined = false; write("ty_capok", ""); only("join"); err("انتهى الدخول من هذا الهاتف. سجّل من جديد."); return; }
+      if (!r || !r.ok) { text($("sub"), "لا يوجد اتصال. نحاول من جديد..."); return; }
+      if (r.me.st !== "مفعّل") {
+        text($("sub"), r.me.name);
+        if (r.me.st === "موقوف") hold("حسابك موقوف", "تواصل مع إدارة طيار."); else hold("وصلنا تسجيلك", "تفتح الطلبات هنا تلقائياً بعد الموافقة عليك." + (r.me.code ? " رمزك: " + r.me.code + ". أعطه للإدارة عندما تتصل بك." : ""));
+        data = null; raw = ""; return;
+      }
+      var s = JSON.stringify([r.open, r.mine, r.me, r.today]) + Math.floor(r.now / 6e4);
+      data = r; ringNew(); if (s !== raw) { raw = s; draw(); }
+    });
+  }
+
+  function link(p, label, href) { var s = el("span"), a = el("a", "btn", label); a.href = href; s.appendChild(a); p.appendChild(s); }
+  function draw() {
+    var i, d = data, me = d.me, full = me.bal < me.per, M = $("mine"), O = $("open");
+    only("main"); text($("sub"), me.name + (d.today ? "، أوصلت اليوم " + d.today : ""));
+    M.innerHTML = ""; O.innerHTML = "";
+    if (d.mine.length) M.appendChild(el("h2", "", "طلباتك الآن"));
+    for (i = 0; i < d.mine.length; i++) (function (o) {
+      var c = el("div", "card mine"), r = el("div", "row" + (o.map ? " w3" : ""));
+      c.appendChild(el("span", "fee", jd(o.fee))); c.appendChild(el("p", "mut", "طلب رقم " + o.n));
+      c.appendChild(el("p", "from", "من " + o.from)); c.appendChild(el("p", "what", o.what));
+      c.appendChild(el("p", "", "إلى: " + (o.addr || "حسب الخريطة"))); c.appendChild(el("p", "", "هاتف الزبون: " + o.phone));
+      link(r, "اتصل", "tel:" + o.phone);
+      link(r, "واتساب", "https://wa.me/962" + o.phone.slice(1) + "?text=" + encodeURIComponent("مرحباً، أنا الكابتن " + me.name + " من طيار. استلمت طلبك رقم " + o.n + "."));
+      if (o.map) link(r, "الخريطة", "https://maps.google.com/?q=" + o.map);
+      c.appendChild(r);
+      c.appendChild(btn("go", sure === o.n ? "اضغط مرة أخرى للتأكيد" : "تم التوصيل", function () {
+        if (sure !== o.n) { sure = o.n; draw(); setTimeout(function () { if (sure === o.n) { sure = 0; draw(); } }, 5000); return; }
+        this.disabled = true; sure = 0; send({ a: "cap_done", n: o.n }, "لم يُحفظ. حاول مرة أخرى.");
+      }));
+      if (o.issue) c.appendChild(el("p", "tag", "أبلغت الإدارة: " + o.issue + ". تنتهي المشكلة من عندك بعد ردها."));
+      else if (ask !== o.n) c.appendChild(btn("link", "عندي مشكلة في الطلب", function () { ask = o.n; draw(); }));
+      else {
+        var why = ["الزبون ألغى الطلب", "الزبون لا يرد", "لا أستطيع التوصيل"], k;
+        c.appendChild(el("p", "tag", "ما المشكلة؟ تصل إلى الإدارة، وإن أُلغي الطلب يعود المبلغ إلى رصيدك."));
+        for (k = 0; k < why.length; k++) (function (w) { c.appendChild(btn("", w, function () { ask = 0; send({ a: "cap_issue", n: o.n, why: w }, "لم تصل. حاول مرة أخرى."); })); })(why[k]);
+        c.appendChild(btn("link", "رجوع", function () { ask = 0; draw(); }));
+      }
+      M.appendChild(c);
+    })(d.mine[i]);
+
+    var many = d.mine.length >= me.max;
+    show("lock", full || many); $("lock").className = "msg " + (full ? "err" : many ? "warn" : "err hide");
+    text($("lock"), !full ? "معك " + me.max + " طلبات. أوصل واحداً منها لتقبل غيره." : "انتهى رصيدك وتوقف القبول. اشحن لتقبل طلبات جديدة.");
+    text($("opent"), d.open.length ? "طلبات متاحة (" + d.open.length + ")" : "طلبات متاحة");
+    if (!d.open.length) O.appendChild(el("div", "card center", "لا توجد طلبات الآن. كل طلب جديد يصلك على جروب الواتساب."));
+    var F = $("focus"), found = false; F.innerHTML = "";
+    for (i = d.open.length - 1; i >= 0; i--) (function (o) {
+      var hit = o.n === focus, c = el("div", "card" + (hit ? " pick" : "")), b;
+      c.appendChild(el("span", "fee", jd(o.fee))); c.appendChild(el("p", "mut", "طلب رقم " + o.n + "، " + mins(Math.max(0, Math.floor((d.now - o.t) / 6e4)))));
+      c.appendChild(el("p", "from", "من " + o.from)); c.appendChild(el("p", "", "إلى: " + o.to)); c.appendChild(el("p", "what", o.what));
+      b = btn("go", "قبول الطلب", function () { b.disabled = true; text(b, "لحظة..."); send({ a: "cap_take", n: o.n }, "لم يتم القبول. حاول مرة أخرى."); });
+      b.disabled = full || many; c.appendChild(b); (hit ? F : O).appendChild(c); if (hit) found = true;
+    })(d.open[i]);
+    for (i = 0; i < d.mine.length; i++) if (d.mine[i].n === focus) had = true;
+    if (had) focus = 0; // صار معه: يظهر في طلباته
+    if (focus && !found) { var g = el("div", "card center"); g.appendChild(el("b", "", "راح الطلب رقم " + focus)); g.appendChild(el("p", "", "استلمه كابتن آخر أو أُلغي. الطلب القادم يصلك على الجروب.")); F.appendChild(g); }
+    var none = focus && (!d.open.length || found && d.open.length === 1); show("opent", !none); show("open", !none);
+    if (focus) text($("opent"), "طلبات أخرى متاحة");
+
+    text($("bal"), "رصيدك " + bal(me.bal)); $("bal").className = "from" + (me.bal <= me.warn ? " low" : "");
+    text($("baln"), (full ? "" : "يكفي " + left(me.bal) + ". ") + "كل طلب تقبله يخصم " + bal(me.per) + ".");
+    drawTop(me);
+    $("bar").style.width = Math.max(0, Math.min(100, me.bal / me.min * 100)) + "%"; $("bar").className = me.bal <= me.warn ? "full" : "";
+  }
+  function drawTop(me) {
+    var T = $("topup"), wa = jo(me.wa), s = "أقل مبلغ للشحن " + bal(me.min); T.innerHTML = "";
+    T.appendChild(el("p", "mut", s + (me.cliq ? "، على كليك: " + me.cliq : "") + "."));
+    if (!wa) return;
+    var a = el("a", "btn", "أرسل لنا بعد الشحن"); a.target = "_blank"; a.rel = "noopener";
+    a.href = "https://wa.me/962" + wa.slice(1) + "?text=" + encodeURIComponent("مرحباً، أنا الكابتن " + me.name + ". شحنت رصيدي بمبلغ: "); T.appendChild(a);
+  }
+  function send(o, fail) {
+    o.t = token; busy++; ver++;
+    api(o, function (r) {
+      busy--; raw = "";
+      if (r && r.ok) { err(""); if (r.order) { if (typeof r.bal === "number") note(r.bal); window.scrollTo(0, 0); if (navigator.vibrate) navigator.vibrate(80); } }
+      else err(r && r.error === "taken" ? "لم يعد متاحاً: أخذه كابتن آخر أو أُلغي." : r && r.error === "max" ? "أوصل أحد طلباتك أولاً." : r && r.error === "credit" ? "انتهى رصيدك. اشحن لتقبل طلبات جديدة." : fail);
+      if (data) draw();
+      clearTimeout(gone); gone = setTimeout(function () { err(""); }, 7000);
+      refresh(true);
+    });
+  }
+  /* بعد كل قبول: كم خُصم وكم بقي، وتحذير عندما يقترب الرصيد من النهاية */
+  function note(q) {
+    var low = q <= data.me.warn, over = q < data.me.per;
+    text($("good"), "الطلب لك. خُصم " + bal(data.me.per) + (over ? "." : low ? "، وبقي لك " + left(q) + " ثم يتوقف حسابك. اشحن رصيدك." : "، وبقي لك " + left(q) + "."));
+    $("good").className = "msg " + (low ? "warn" : "okm"); clearTimeout(gone2); gone2 = setTimeout(function () { show("good", false); }, low ? 20000 : 9000);
+  }
+  var gone2 = 0;
+  var gone = 0; // رسالة الخطأ تختفي وحدها
+
+  /* صوت عند وصول طلب والصفحة مفتوحة */
+  var audio = null;
+  document.addEventListener("click", function () { try { var A = window.AudioContext || window.webkitAudioContext; if (!audio && A) audio = new A(); if (audio && audio.resume) audio.resume(); } catch (e) {} });
+  function ringNew() {
+    var now = {}, fresh = 0, i;
+    for (i = 0; i < data.open.length; i++) { now[data.open[i].n] = 1; if (seen && !seen[data.open[i].n]) fresh++; }
+    seen = now; document.title = (data.open.length ? "(" + data.open.length + ") " : "") + "كباتن طيار";
+    if (!fresh) return;
+    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+    try {
+      for (i = 0; i < 3; i++) {
+        var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.28;
+        o.frequency.value = i === 1 ? 1100 : 880; g.gain.setValueAtTime(0.35, t); g.gain.exponentialRampToValueAtTime(0.01, t + 0.24);
+        o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 0.25);
+      }
+    } catch (e) {}
+  }
+
+  if (joined && token) { hold("جارٍ التحميل...", ""); refresh(); }
+  else only("join");
+  setInterval(function () { if (!document.hidden) refresh(); }, 12000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
+})();
+</script>
+</body>
+</html>
